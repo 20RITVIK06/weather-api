@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Weather App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ weather.condition if weather else 'default' }}">
+
+  <div class="container">
+    <h1>🌍 Weather Forecast</h1>
+
+    <!-- City Dropdown -->
+    <form method="POST">
+      <select name="city" onchange="this.form.submit()">
+        <option value="">-- Select City --</option>
+        {% for city in cities %}
+          <option value="{{ city }}" {% if selected_city==city %}selected{% endif %}>{{ city }}</option>
+        {% endfor %}
+      </select>
+    </form>
+
+    <!-- Current Weather -->
+    {% if weather %}
+    <div class="weather-card">
+      <h2>{{ weather.city }}, {{ weather.country }}</h2>
+      <p class="temp">{{ weather.temp_c }}°C</p>
+      <p>{{ weather.description }}</p>
+      <p>💧 Humidity: {{ weather.humidity }}% | 🌬️ Wind: {{ weather.wind }} m/s</p>
+    </div>
+    {% endif %}
+
+    <!-- Forecast -->
+    {% if forecast %}
+    <h3>📅 5-Day Forecast</h3>
+    <div class="forecast">
+      {% for day in forecast %}
+      <div class="day-card">
+        <p>{{ day.date }}</p>
+        <img src="{{ day.icon }}" alt="icon">
+        <p>{{ day.avg_temp }}°C</p>
+        <p>{{ day.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Weather Animations -->
+  <div class="animation">
+    <div class="sun"></div>
+    <div class="cloud"></div>
+    <div class="cloud cloud2"></div>
+    <div class="rain"></div>
+  </div>
+
+</body>
+</html>
